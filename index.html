@@ -12,8 +12,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC
 h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,8vw,84px);letter-spacing:.08em;margin:0;line-height:1.1}
 .sub{font-family:"Noto Serif TC",serif;font-size:clamp(15px,2.4vw,19px);color:var(--muted);margin:10px 0 0;letter-spacing:.12em}
 .rule-double{border-bottom:4px double var(--line);height:6px;margin-bottom:18px}
-input,select{padding:10px 14px;border:1px solid var(--ink);border-radius:2px;background:var(--card);font-size:15px;color:var(--ink)}
-#q{width:100%;margin:4px 0 10px}
+select{padding:10px 14px;border:1px solid var(--ink);border-radius:2px;background:var(--card);font-size:15px;color:var(--ink)}
 #srcinfo{border-left:3px solid var(--accent);padding-left:12px}
 .tabs{position:sticky;top:0;background:var(--paper);padding:12px 0 10px;z-index:5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
 .tabs p{margin:0 0 10px;color:var(--muted);font-size:13px;letter-spacing:.08em}
@@ -58,7 +57,6 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 <div class="issue"><span>Taoyuan Daily · 地方誌</span><span id="issueno"></span><span>每日更新</span></div>
 <header class="mast"><p class="kicker">活 動 ・ 政 策 ・ 事 件</p><h1>桃園大小事</h1><p class="sub">桃園的活動、政策與事件，一次查清楚</p></header>
 <div class="rule-double"></div>
-<input id="q" placeholder="搜尋大小事關鍵字…（例如：聖誕、停水、補助）">
 <p class="meta" id="srcinfo"></p>
 <div class="tabs"><p>點下面的主題按鈕，就可以切換看不同的內容（按鈕會一直固定在上方，全部看得到）</p>
 <div class="btns" id="tabs"></div></div>
@@ -73,7 +71,6 @@ const today=new Date();today.setHours(0,0,0,0);
 const fmt=d=>d.toISOString().slice(0,10);
 function alive(it){const e=new Date(it.end);e.setDate(e.getDate()+3);return e>=today}
 function inDist(it){return !selDist||it.district===selDist}
-function matchQ(it){const q=document.getElementById('q').value.trim();return !q||(it.title+it.desc+it.place+it.district).includes(q)}
 function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.isNew?'<span class="tag new">本週新增</span>':''}<span class="tag">${it.district}</span>
 <h3>${it.title}</h3><p>${it.desc}</p><p class="meta">時間：${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・更新 ${UPDATED.replaceAll('-','/')}</p>
 <button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
@@ -83,7 +80,7 @@ function status(it){const st=new Date(it.start),en=new Date(it.end);return st>to
 function overlaps(it,a,b){return new Date(it.start)<=b&&new Date(it.end)>=a}
 function render(){
  const items=DATA.filter(alive),c=counts();
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・整合桃園市 13 個行政區的活動、政策與事件，每日更新，可依行政區地圖、日期月曆與關鍵字查詢。目前收錄 ${DATA.length} 則（近期列表顯示 ${items.length} 則），每則附來源連結與更新日期。`;
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・整合桃園市 13 個行政區的活動、政策與事件，每日更新，可依行政區地圖與日期月曆查詢。目前收錄 ${DATA.length} 則（近期列表顯示 ${items.length} 則），每則附來源連結與更新日期。`;
  const tabs=[["home","最新資訊"],["dist","查行政區"],["today","今天的活動"],["cal","活動月曆"],["stats","行政區統計"],["recent","近期大小事"]];
  document.getElementById('tabs').innerHTML=tabs.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
  let h='';
@@ -92,7 +89,7 @@ function render(){
    if(!window._sub)window._sub='活動';
    const subN=k=>k==='活動'?items.filter(i=>i.cat===k&&overlaps(i,today,today)).length:items.filter(i=>i.cat===k).length;
    h='<h2>最新資訊</h2><p class="meta">快速看今天能去的活動，以及最近的政策與事件。</p><div class="btns">'+sub.map(([k,v])=>`<button class="${_sub===k?'on':''}" onclick="_sub='${k}';render()">${v} ${subN(k)}</button>`).join('')+'</div>';
-   let f=items.filter(i=>i.cat===_sub&&inDist(i)&&matchQ(i));
+   let f=items.filter(i=>i.cat===_sub&&inDist(i));
    if(_sub==='活動')f=f.filter(i=>new Date(i.start)<=today&&new Date(i.end)>=today);
    h+=f.length?f.map(it=>`<div class="card row"><div class="datebox">${it.start.slice(5).replace('-','/')}<br>～${it.end.slice(5).replace('-','/')}</div><div><b>${it.title}</b><div class="meta">${it.district}・${status(it)}<br><a href="${it.url}" target="_blank">來源：${it.source}</a></div></div></div>`).join(''):'<div class="card">今天沒有進行中的活動，看看近期大小事。</div>';
  }
@@ -100,18 +97,18 @@ function render(){
    h=`<h2>查活動：點行政區看在地大小事</h2><p class="meta">點選任一行政區，下方內容即時篩選；再點一次取消。數字＝收錄則數（0＝目前無收錄）。跨全市條目不計入單一行政區。</p>
    <button class="${!selDist?'on':''}" onclick="selDist='';render()">全部行政區 共 ${items.length} 則</button>
    <div class="map" aria-label="桃園市行政區示意位置圖">`+
-   ["觀音區","大園區","蘆竹區","龜山區","新屋區","中壢區","桃園區","八德區","楊梅區","平鎮區","龍潭區","大溪區",null,null,null,"復興區"].map(d=>d?`<button class="dist ${selDist===d?'on':''}" onclick="selDist=selDist==='${d}'?'':'${d}';render()"><b>${d}</b><span>${c[d]} 則</span></button>`:'<span></span>').join('')+'</div><p class="mapnote">行政區示意位置（左上靠海、右下靠山），非行政區界線；數字＝近期收錄則數，跨全市條目不計入單一行政區。</p>'+list(items.filter(i=>inDist(i)&&matchQ(i)));
+   ["觀音區","大園區","蘆竹區","龜山區","新屋區","中壢區","桃園區","八德區","楊梅區","平鎮區","龍潭區","大溪區",null,null,null,"復興區"].map(d=>d?`<button class="dist ${selDist===d?'on':''}" onclick="selDist=selDist==='${d}'?'':'${d}';render()"><b>${d}</b><span>${c[d]} 則</span></button>`:'<span></span>').join('')+'</div><p class="mapnote">行政區示意位置（左上靠海、右下靠山），非行政區界線；數字＝近期收錄則數，跨全市條目不計入單一行政區。</p>'+list(items.filter(i=>inDist(i)));
  }
  if(tab==='today'){
-   const t=items.filter(i=>i.cat==='活動'&&new Date(i.start)<=today&&new Date(i.end)>=today&&inDist(i)&&matchQ(i));
+   const t=items.filter(i=>i.cat==='活動'&&new Date(i.start)<=today&&new Date(i.end)>=today&&inDist(i));
    h=`<h2>${today.getMonth()+1} 月 ${today.getDate()} 日・今天的活動</h2>`+list(t)+`<button onclick="tab='recent';cat='活動';render()">在下方只看這天的活動（${t.length} 則）</button>`;
  }
  if(tab==='cal'){
    const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),lead=first.getDay();
    let cells=['日','一','二','三','四','五','六'].map(d=>`<div class="dow">${d}</div>`).join('')+'<span class="blank"></span>'.repeat(lead);
-   for(let d=1;d<=days;d++){const dt=new Date(calY,calM,d),ds=fmt(new Date(dt.getTime()-dt.getTimezoneOffset()*60000)),n=DATA.filter(i=>i.cat==='活動'&&overlaps(i,dt,dt)&&inDist(i)&&matchQ(i)).length;
+   for(let d=1;d<=days;d++){const dt=new Date(calY,calM,d),ds=fmt(new Date(dt.getTime()-dt.getTimezoneOffset()*60000)),n=DATA.filter(i=>i.cat==='活動'&&overlaps(i,dt,dt)&&inDist(i)).length;
      cells+=`<button class="${selDay===ds?'on':''}" onclick="selDay='${ds}';render()">${d}${n?`<small>${n} 則</small>`:''}</button>`}
-   const dayItems=selDay?DATA.filter(i=>i.cat==='活動'&&overlaps(i,new Date(selDay),new Date(selDay))&&inDist(i)&&matchQ(i)):[];
+   const dayItems=selDay?DATA.filter(i=>i.cat==='活動'&&overlaps(i,new Date(selDay),new Date(selDay))&&inDist(i)):[];
    h=`<h2>活動月曆</h2><p class="meta">點日期看那天的活動；數字＝當天活動則數${selDist?'（目前只看'+selDist+'）':''}。</p>
    <div class="btns"><button onclick="calM--;if(calM<0){calM=11;calY--}render()">← 上個月</button><button class="on">${calY} 年 ${calM+1} 月</button><button onclick="calM++;if(calM>11){calM=0;calY++}render()">下個月 →</button></div>
    <div class="cal">${cells}</div>`+(selDay?`<h3>${selDay.replaceAll('-','/')} 的活動（${dayItems.length} 則）</h3>`+list(dayItems):'<p class="meta">尚未選日期。</p>');
@@ -125,16 +122,15 @@ function render(){
    rows.map(([d,n,tot],i)=>`<div class="stat" onclick="selDist='${d}';tab='dist';render()"><b>${i+1}. ${d}${i===0&&n>0?'（本月活動王）':''}</b><div class="bar"><i style="width:${n/max*100}%"></i></div><span>${n} 則活動（總收錄 ${tot}）</span></div>`).join('');
  }
  if(tab==='recent'){
-   let f=items.filter(i=>inDist(i)&&matchQ(i)&&(cat==='全部'||i.cat===cat));
+   let f=items.filter(i=>inDist(i)&&(cat==='全部'||i.cat===cat));
    if(when==='本週')f=f.filter(i=>{const s=new Date(i.start);return s<=new Date(today.getTime()+7*864e5)&&new Date(i.end)>=today});
    if(when==='本月')f=f.filter(i=>new Date(i.end)>=today&&new Date(i.start)<=new Date(today.getFullYear(),today.getMonth()+1,0));
-   h=`<h2>近期大小事</h2><p class="meta">用分類、日期或行政區篩選，也可以用上方搜尋框輸入關鍵字。</p>
+   h=`<h2>近期大小事</h2><p class="meta">用分類、日期或行政區篩選。</p>
    <label>分類 <select onchange="cat=this.value;render()">${["全部","活動","政策","事件"].map(x=>`<option ${cat===x?'selected':''}>${x}</option>`).join('')}</select></label>
    <label>日期 <select onchange="when=this.value;render()">${["全部時間","本週","本月"].map(x=>`<option ${when===x?'selected':''}>${x}</option>`).join('')}</select></label>
    <p class="meta">共 ${f.length} 則${selDist?'・目前只看'+selDist:''}</p>`+list(f);
  }
  document.getElementById('main').innerHTML=h;
 }
-document.getElementById('q').addEventListener('input',render);
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d.items;UPDATED=d.updated||'';document.getElementById('issueno').textContent=UPDATED?UPDATED.replaceAll('-',' / ')+' 號':'';render()});
 </script></body></html>
