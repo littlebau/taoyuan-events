@@ -8,13 +8,15 @@
    "id": "e1",
    "isNew": false,
    "place": "楊梅休閒農業區花田（楊湖路三段239號對面）",
-   "source": "LINE GO整理",
+   "source": "農業易遊網／桃園市政府農業局",
    "start": "2026-12-05",
    "time": "12/5–12/20",
    "title": "2026 桃園仙草嘉年華－佩佩的紫花園探險",
-   "url": "https://www.linego.me/news/6793",
+   "url": "https://ezgo.ardswc.gov.tw/zh-tw/event/5573/",
    "theme": "activity",
-   "area": "楊梅"
+   "area": "楊梅",
+   "watch": true,
+   "watchReason": "楊梅花海、親子適合，12/20結束"
   },
   {
    "cat": "活動",
@@ -30,7 +32,9 @@
    "title": "2026 桃園富岡鐵道藝術生活節",
    "url": "https://travel.tycg.gov.tw/zh-tw/event/calendardetail/7134",
    "theme": "activity",
-   "area": "楊梅"
+   "area": "楊梅",
+   "watch": true,
+   "watchReason": "楊梅富岡、週末市集與馬戲，12/20結束"
   },
   {
    "cat": "活動",
@@ -46,7 +50,9 @@
    "title": "桃園市客家文化館開館「聚星唱客」音樂會",
    "url": "https://www.linego.me/news/6793",
    "theme": "activity",
-   "area": "其他地區重點"
+   "area": "其他地區重點",
+   "watch": true,
+   "watchReason": "重新開館大型音樂會，適合全家出遊"
   },
   {
    "cat": "活動",
@@ -62,7 +68,9 @@
    "title": "中原文創聖誕節活動《逃跑薑餅人》",
    "url": "https://www.linego.me/news/6793",
    "theme": "activity",
-   "area": "中壢"
+   "area": "中壢",
+   "watch": true,
+   "watchReason": "中壢近、免費親子闖關"
   },
   {
    "cat": "活動",
@@ -78,7 +86,9 @@
    "title": "TPBL 台啤永豐雲豹主場賽",
    "url": "https://www.linego.me/news/6793",
    "theme": "activity",
-   "area": "其他地區重點"
+   "area": "其他地區重點",
+   "watch": true,
+   "watchReason": "桃園巨蛋主場賽事"
   },
   {
    "cat": "活動",
@@ -158,7 +168,11 @@
    "title": "2027桃園跨年晚會 SMART ON 啟航未來",
    "url": "https://www.taiwannews.com.tw/zh/news/6483291",
    "theme": "activity",
-   "area": "其他地區重點"
+   "area": "其他地區重點",
+   "watch": true,
+   "watchReason": "大型跨年、煙火與免費接駁",
+   "image": "https://image.taiwannews.com.tw/2026%2F12%2F01%2F18a6a462749e4b688d12a41e432a5f64.jpg",
+   "imageSource": "Taiwan News（圖／桃園觀光導覽網）"
   },
   {
    "cat": "活動",
@@ -208,7 +222,8 @@
    "theme": "welfare",
    "area": "全市",
    "longTerm": true,
-   "sub": "托育"
+   "sub": "托育",
+   "apply": "2027/1/1起實施；托育補助於托育事實發生日起15日內申請，桃園加碼次月底入帳"
   },
   {
    "cat": "政策",
@@ -226,7 +241,8 @@
    "theme": "welfare",
    "longTerm": true,
    "area": "全市",
-   "sub": "敬老"
+   "sub": "敬老",
+   "apply": "2027/1/1起擴大，免換卡；新辦至任一區公所隨到隨辦，點數當月有效"
   },
   {
    "cat": "政策",
@@ -244,7 +260,8 @@
    "theme": "welfare",
    "area": "全市",
    "longTerm": true,
-   "sub": "志工"
+   "sub": "志工",
+   "apply": "預算通過後2027年1月實施，依環保志工隊申請核銷"
   },
   {
    "cat": "事件",
@@ -417,7 +434,8 @@
    "isNew": false,
    "theme": "welfare",
    "longTerm": true,
-   "area": "全市"
+   "area": "全市",
+   "apply": "先至合約牙科院所評估，由院所送衛生局審核通過後再製作"
   },
   {
    "id": "s2",
@@ -435,7 +453,8 @@
    "isNew": false,
    "theme": "welfare",
    "longTerm": true,
-   "area": "全市"
+   "area": "全市",
+   "apply": "先至戶籍地區公所社會課辦理；春節、端午、中秋、重陽節前3至5天匯入帳戶"
   },
   {
    "id": "s3",
@@ -453,7 +472,8 @@
    "isNew": false,
    "theme": "welfare",
    "longTerm": true,
-   "area": "全市"
+   "area": "全市",
+   "apply": "免申請，市府每月直接代繳健保費"
   },
   {
    "id": "s4",
@@ -471,7 +491,8 @@
    "isNew": true,
    "theme": "welfare",
    "longTerm": true,
-   "area": "全市"
+   "area": "全市",
+   "apply": "至社區照顧關懷據點參加日常課程，無須另行申請補助"
   },
   {
    "id": "s5",
@@ -489,7 +510,8 @@
    "isNew": false,
    "theme": "welfare",
    "longTerm": true,
-   "area": "全市"
+   "area": "全市",
+   "apply": "依各樂齡學習中心／長青學苑課程時間報名參加"
   },
   {
    "id": "m1",
@@ -507,7 +529,8 @@
    "url": "https://www.cna.com.tw/news/aloc/202612040170.aspx",
    "isNew": true,
    "theme": "build",
-   "area": "全市"
+   "area": "全市",
+   "progress": 74.07
   },
   {
    "id": "m2",
@@ -579,7 +602,8 @@
    "url": "https://www.cna.com.tw/news/aloc/202609010291.aspx",
    "isNew": true,
    "theme": "build",
-   "area": "中壢"
+   "area": "中壢",
+   "progress": 24.08
   },
   {
    "id": "m6",
@@ -615,7 +639,8 @@
    "url": "https://www.motc.gov.tw/ch/app/data/view?module=news&id=14&serno=0b591f16-170e-484f-866f-96f295acb8d9",
    "isNew": false,
    "theme": "build",
-   "area": "其他地區重點"
+   "area": "其他地區重點",
+   "progress": 74.2
   },
   {
    "id": "m8",
@@ -651,7 +676,8 @@
    "url": "https://www.cna.com.tw/news/ahel/202410090445.aspx",
    "isNew": false,
    "theme": "build",
-   "area": "平鎮"
+   "area": "平鎮",
+   "progress": 37.35
   },
   {
    "id": "m10",
@@ -813,7 +839,8 @@
    "url": "https://www.cna.com.tw/news/ahel/202611240136.aspx",
    "isNew": false,
    "theme": "build",
-   "area": "其他地區重點"
+   "area": "其他地區重點",
+   "progress": 91
   },
   {
    "id": "m22",
@@ -832,6 +859,60 @@
    "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
+  },
+  {
+   "id": "build-neili-market-renewal",
+   "cat": "重大建設",
+   "sub": "建設",
+   "theme": "build",
+   "area": "內壢",
+   "district": "中壢區",
+   "title": "內壢第三市場公辦都更開工，106戶社宅",
+   "desc": "進度：內壢首件公辦都更已開工，距內壢火車站約350公尺，興建2棟建築，市府分回106戶社會住宅，另設內壢派出所與非營利幼兒園。",
+   "time": "預計2030年完工",
+   "place": "中壢區內壢第三市場（內壢車站旁）",
+   "start": "2026-11-04",
+   "end": "2030-12-31",
+   "source": "桃園市政府",
+   "url": "https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1951567",
+   "isNew": false,
+   "longTerm": true
+  },
+  {
+   "id": "build-longgang-longyong-road",
+   "cat": "重大建設",
+   "sub": "建設",
+   "theme": "build",
+   "area": "龍岡",
+   "district": "中壢區",
+   "title": "龍岡龍勇路拓寬開工，改善學區交通瓶頸",
+   "desc": "進度：市府投入1.1億元，龍勇路興元路至龍仁路拓寬為15公尺道路，同步電纜地下化、排水箱涵與實體人行道。",
+   "time": "2026年11月開工，預計2027年9月完工",
+   "place": "中壢區龍岡龍勇路（興元路至龍仁路）",
+   "start": "2026-11-05",
+   "end": "2027-09-30",
+   "source": "自由時報",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5630407",
+   "isNew": false,
+   "longTerm": true
+  },
+  {
+   "id": "build-yangmei-freeway-widen",
+   "cat": "重大建設",
+   "sub": "建設",
+   "theme": "build",
+   "area": "楊梅",
+   "district": "楊梅區",
+   "title": "國道1號楊梅至頭份段拓寬，多次流標檢討造價",
+   "desc": "進度：全長36公里、總經費1314.15億元，用地已解決，但工程多次流標尚未動工，交通部重新檢討造價與招標條件。",
+   "time": "原訂2033年完工，招標檢討中",
+   "place": "國道1號楊梅休息站北側至苗栗頭份",
+   "start": "2026-12-11",
+   "end": "2033-12-31",
+   "source": "中央社",
+   "url": "https://www.cna.com.tw/news/aipl/202612110116.aspx",
+   "isNew": true,
+   "longTerm": true
   }
  ],
  "updated": "2026-12-17"
