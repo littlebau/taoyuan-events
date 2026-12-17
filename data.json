@@ -13,7 +13,8 @@
    "time": "12/5–12/20",
    "title": "2026 桃園仙草嘉年華－佩佩的紫花園探險",
    "url": "https://www.linego.me/news/6793",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "楊梅"
   },
   {
    "cat": "活動",
@@ -28,7 +29,8 @@
    "time": "12/5–12/20，市集週六日11:00–18:00",
    "title": "2026 桃園富岡鐵道藝術生活節",
    "url": "https://travel.tycg.gov.tw/zh-tw/event/calendardetail/7134",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "楊梅"
   },
   {
    "cat": "活動",
@@ -43,7 +45,8 @@
    "time": "12/19–12/20 下午",
    "title": "桃園市客家文化館開館「聚星唱客」音樂會",
    "url": "https://www.linego.me/news/6793",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -58,7 +61,8 @@
    "time": "12/19–12/20、12/25–12/27 10:00–17:00",
    "title": "中原文創聖誕節活動《逃跑薑餅人》",
    "url": "https://www.linego.me/news/6793",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "中壢"
   },
   {
    "cat": "活動",
@@ -73,7 +77,8 @@
    "time": "12/19–12/20",
    "title": "TPBL 台啤永豐雲豹主場賽",
    "url": "https://www.linego.me/news/6793",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -88,7 +93,8 @@
    "time": "12/19–12/20",
    "title": "故事工廠《婚禮上的小抄》",
    "url": "http://www.tycg.gov.tw/ActiveMonthList.aspx?n=8&sms=7883",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -103,7 +109,8 @@
    "time": "12/19",
    "title": "宋坤傳藝《酬神》擊樂表演",
    "url": "https://www.linego.me/news/6793",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -118,7 +125,8 @@
    "time": "12/4–12/27 09:00–17:00（週一休館）",
    "title": "流動的空間—2026水彩的可能桃園水彩藝術展",
    "url": "https://travel.tycg.gov.tw/zh-tw/event/calendardetail/7147",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -133,7 +141,8 @@
    "time": "12/5–12/26 週六場次",
    "title": "桃園孔廟12月文化體驗活動",
    "url": "https://typass.tycg.gov.tw/activity/view?uuid=b73c83ac-5a47-4289-8656-bda0718f053e&index=true",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -148,7 +157,8 @@
    "time": "12/31 19:00起",
    "title": "2027桃園跨年晚會 SMART ON 啟航未來",
    "url": "https://www.taiwannews.com.tw/zh/news/6483291",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -163,7 +173,8 @@
    "time": "至12/20（週一休館）",
    "title": "中壢國中、自強國中美術班畢業展",
    "url": "http://www.tycg.gov.tw/ActiveMonthList.aspx?n=8&sms=7883",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "中壢"
   },
   {
    "cat": "活動",
@@ -178,7 +189,8 @@
    "time": "至2027/3/1（週一休園）",
    "title": "2026永續光環境創意展",
    "url": "https://www.linego.me/news/6793",
-   "theme": "activity"
+   "theme": "activity",
+   "area": "中壢"
   },
   {
    "cat": "政策",
@@ -193,7 +205,8 @@
    "time": "2027/1/1起實施",
    "title": "準公共托育收費上限明年增1000元，市府全額補貼",
    "url": "https://money.udn.com/money/story/12622/9914896?from=edn_search_result",
-   "theme": "policy"
+   "theme": "policy",
+   "area": "全市"
   },
   {
    "cat": "政策",
@@ -209,7 +222,8 @@
    "title": "敬老愛心卡116年擴大5項服務，免換卡",
    "url": "https://www.cna.com.tw/news/aloc/202612070139.aspx",
    "theme": "retire",
-   "longTerm": true
+   "longTerm": true,
+   "area": "全市"
   },
   {
    "cat": "政策",
@@ -224,7 +238,8 @@
    "time": "預算通過後2027年1月實施",
    "title": "環保志工觀摩經費與膳食補助明年調高",
    "url": "https://udn.com/news/story/7324/9933183?list_ch2_index",
-   "theme": "policy"
+   "theme": "policy",
+   "area": "全市"
   },
   {
    "cat": "事件",
@@ -239,7 +254,8 @@
    "time": "12/17 09:00–16:00（龜山10:00–17:00）",
    "title": "平鎮、龜山部分地區12/17停水7小時",
    "url": "https://tyenews.com/2026/12/1441519/",
-   "theme": "event"
+   "theme": "event",
+   "area": "平鎮"
   },
   {
    "cat": "事件",
@@ -254,22 +270,8 @@
    "time": "12/17、12/19 10:00至隔日06:00分段封閉車道",
    "title": "台61線南下觀音路段12/17起施工管制4天",
    "url": "https://tyenews.com/2026/12/1441347/",
-   "theme": "event"
-  },
-  {
-   "cat": "事件",
-   "desc": "開關設備故障造成停電，台電搶修後凌晨1時18分全數恢復供電。",
-   "district": "蘆竹區",
-   "end": "2026-12-16",
-   "id": "i3",
-   "isNew": true,
-   "place": "蘆竹區奉化路、南福街、忠孝西路、南順六街一帶",
-   "source": "桃園電子報／台電桃園區處",
-   "start": "2026-12-16",
-   "time": "12/16 00:05–01:18",
-   "title": "蘆竹凌晨停電3250戶，已全數復電",
-   "url": "https://tyenews.com/2026/12/1441566/",
-   "theme": "event"
+   "theme": "event",
+   "area": "其他地區重點"
   },
   {
    "cat": "事件",
@@ -284,7 +286,8 @@
    "time": "12/31 06:00–1/1 23:00",
    "title": "跨年夜機場捷運41小時不收班、免費接駁",
    "url": "https://www.taiwannews.com.tw/zh/news/6483291",
-   "theme": "traffic"
+   "theme": "traffic",
+   "area": "全市"
   },
   {
    "id": "c3",
@@ -300,7 +303,8 @@
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/Taoyuan/breakingnews/5670613",
    "isNew": true,
-   "theme": "policy"
+   "theme": "policy",
+   "area": "平鎮"
   },
   {
    "id": "c4",
@@ -316,7 +320,8 @@
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/Taoyuan/breakingnews/5664017",
    "isNew": true,
-   "theme": "policy"
+   "theme": "policy",
+   "area": "平鎮"
   },
   {
    "id": "c5",
@@ -332,7 +337,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202612020197.aspx",
    "isNew": true,
-   "theme": "policy"
+   "theme": "policy",
+   "area": "全市"
   },
   {
    "id": "t1",
@@ -348,23 +354,8 @@
    "source": "自由時報／桃園市交通局",
    "url": "https://news.ltn.com.tw/news/life/breakingnews/5673175",
    "isNew": true,
-   "theme": "traffic"
-  },
-  {
-   "id": "t2",
-   "cat": "政策",
-   "sub": "交通",
-   "district": "蘆竹區",
-   "start": "2026-12-02",
-   "end": "2027-12-31",
-   "time": "12/2起上路，市民卡免費至116年底",
-   "place": "蘆竹區（T302、T303、T304路線）",
-   "title": "蘆竹3條桃小巴新路線12/2上路",
-   "desc": "T302 A10山鼻站至大古山、T303大竹到G14站、T304 G14至G13站，串聯捷運場站、校園與觀光景點，全市桃小巴增至108條。",
-   "source": "中國時報／桃園市交通局",
-   "url": "https://www.chinatimes.com/realtimenews/20261202001756-260405",
-   "isNew": true,
-   "theme": "traffic"
+   "theme": "traffic",
+   "area": "全市"
   },
   {
    "id": "t3",
@@ -380,7 +371,8 @@
    "source": "蕃新聞／桃園市捷運工程局",
    "url": "https://n.yam.com/Article/20261214512142",
    "isNew": true,
-   "theme": "traffic"
+   "theme": "traffic",
+   "area": "其他地區重點"
   },
   {
    "id": "t4",
@@ -396,23 +388,8 @@
    "source": "聯合新聞網／桃園市交通局",
    "url": "https://udn.com/news/story/7324/9793882?from=udn-referralnews_ch2artbottom",
    "isNew": true,
-   "theme": "traffic"
-  },
-  {
-   "id": "t5",
-   "cat": "政策",
-   "sub": "交通",
-   "district": "大園區",
-   "start": "2026-09-10",
-   "end": "2027-08-31",
-   "time": "已上梁，預計明年8月完工",
-   "place": "大園區機場捷運A15站旁",
-   "title": "大園停二立體停車場估2027年8月完工",
-   "desc": "地下1層地上8層，539席汽車位、250席機車位，出國旅客可停車轉乘機場捷運，總經費約10.04億元。",
-   "source": "中央社",
-   "url": "https://www.cna.com.tw/news/aloc/202609100253.aspx",
-   "isNew": true,
-   "theme": "traffic"
+   "theme": "traffic",
+   "area": "青埔"
   },
   {
    "id": "s1",
@@ -429,7 +406,8 @@
    "url": "https://www.storm.mg/article/11188355",
    "isNew": true,
    "theme": "retire",
-   "longTerm": true
+   "longTerm": true,
+   "area": "全市"
   },
   {
    "id": "s2",
@@ -446,7 +424,8 @@
    "url": "https://www.storm.mg/article/11188355",
    "isNew": true,
    "theme": "retire",
-   "longTerm": true
+   "longTerm": true,
+   "area": "全市"
   },
   {
    "id": "s3",
@@ -463,7 +442,8 @@
    "url": "https://www.storm.mg/article/11188355",
    "isNew": true,
    "theme": "retire",
-   "longTerm": true
+   "longTerm": true,
+   "area": "全市"
   },
   {
    "id": "s4",
@@ -480,7 +460,8 @@
    "url": "https://www.mnews.tw/external/tyenews_1439334",
    "isNew": true,
    "theme": "retire",
-   "longTerm": true
+   "longTerm": true,
+   "area": "全市"
   },
   {
    "id": "s5",
@@ -497,7 +478,8 @@
    "url": "https://sdgs.tycg.gov.tw/News_Content.aspx?n=17891&s=1261484",
    "isNew": true,
    "theme": "retire",
-   "longTerm": true
+   "longTerm": true,
+   "area": "全市"
   },
   {
    "id": "m1",
@@ -514,7 +496,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202612040170.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "全市"
   },
   {
    "id": "m2",
@@ -531,7 +514,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202508050187.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m3",
@@ -548,7 +532,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202508050187.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m4",
@@ -565,7 +550,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aspt/202504130012.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m5",
@@ -582,7 +568,8 @@
    "source": "中央社／捷運工程局",
    "url": "https://www.cna.com.tw/news/aloc/202609010291.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "中壢"
   },
   {
    "id": "m6",
@@ -599,7 +586,8 @@
    "source": "中央社／捷運工程局",
    "url": "https://www.cna.com.tw/news/aloc/202608190144.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m7",
@@ -616,7 +604,8 @@
    "source": "交通部",
    "url": "https://www.motc.gov.tw/ch/app/data/view?module=news&id=14&serno=0b591f16-170e-484f-866f-96f295acb8d9",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m8",
@@ -633,7 +622,8 @@
    "source": "桃園市捷運工程局",
    "url": "https://dorts.tycg.gov.tw/cp.aspx?n=23173",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "中壢"
   },
   {
    "id": "m9",
@@ -650,7 +640,8 @@
    "source": "交通部鐵道局／中央社",
    "url": "https://www.cna.com.tw/news/ahel/202410090445.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "平鎮"
   },
   {
    "id": "m10",
@@ -667,7 +658,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/ahel/202610030094.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "平鎮"
   },
   {
    "id": "m11",
@@ -684,7 +676,8 @@
    "source": "桃園電子報",
    "url": "https://www.mnews.tw/external/tyenews_1428493",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "中壢"
   },
   {
    "id": "m12",
@@ -701,7 +694,8 @@
    "source": "桃園市政府文化局",
    "url": "https://culture.tycg.gov.tw/News_Content.aspx?n=11103&s=1916371",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "青埔"
   },
   {
    "id": "m13",
@@ -718,58 +712,8 @@
    "source": "桃園觀光導覽網",
    "url": "https://travel.tycg.gov.tw/zh-tw/event/news/6596",
    "isNew": true,
-   "theme": "build"
-  },
-  {
-   "id": "m14",
-   "cat": "重大建設",
-   "sub": "公園體育",
-   "longTerm": true,
-   "district": "大園區",
-   "start": "2026-12-17",
-   "end": "2027-04-30",
-   "time": "預計2027年4月完工",
-   "place": "航空城生活圈",
-   "title": "竹竿埤公園（航空城）",
-   "desc": "進度：2025年6月開工，約7公頃，結合滯洪、生態與休憩，近捷運A16橫山站。",
-   "source": "桃園市航空城工程處",
-   "url": "https://oapc.tycg.gov.tw/News_Content.aspx?n=5311&s=1599922",
-   "isNew": true,
-   "theme": "build"
-  },
-  {
-   "id": "m15",
-   "cat": "重大建設",
-   "sub": "公園體育",
-   "longTerm": true,
-   "district": "大園區",
-   "start": "2026-12-17",
-   "end": "2029-06-30",
-   "time": "預計2029年上半年完工",
-   "place": "園科路與科三街交界",
-   "title": "大園體育園區",
-   "desc": "進度：9/10開工動土，工期700日曆天，經費7.69億元。",
-   "source": "聯合新聞網",
-   "url": "https://udn.com/news/amp/story/7324/9747240",
-   "isNew": true,
-   "theme": "build"
-  },
-  {
-   "id": "m16",
-   "cat": "重大建設",
-   "sub": "公園體育",
-   "longTerm": true,
-   "district": "龜山區",
-   "start": "2026-12-17",
-   "end": "2026-12-31",
-   "time": "預計2026年底竣工",
-   "place": "龜山區",
-   "title": "龜山樂活運動館",
-   "desc": "進度：施工中，地上3層地下1層。",
-   "source": "桃園電子報",
-   "url": "https://news.m.pchome.com.tw/society/tyenews/20261125/index-79557356458742343002.html",
-   "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m17",
@@ -786,7 +730,8 @@
    "source": "桃園電子報",
    "url": "https://www.mnews.tw/external/tyenews_1392566",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m18",
@@ -803,7 +748,8 @@
    "source": "聯合新聞網",
    "url": "https://udn.com/news/amp/story/7324/9885846",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m19",
@@ -820,7 +766,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202611110285.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m20",
@@ -837,7 +784,8 @@
    "source": "蕃新聞／桃園市政府",
    "url": "https://n.yam.com/Article/20261015198955",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "中壢"
   },
   {
    "id": "m21",
@@ -854,7 +802,8 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/ahel/202611240136.aspx",
    "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   },
   {
    "id": "m22",
@@ -871,24 +820,8 @@
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/politics/breakingnews/5672460",
    "isNew": true,
-   "theme": "build"
-  },
-  {
-   "id": "m23",
-   "cat": "重大建設",
-   "sub": "文化",
-   "longTerm": true,
-   "district": "新屋區",
-   "start": "2026-12-17",
-   "end": "2027-03-31",
-   "time": "預計2027年3月完工",
-   "place": "新屋圖書館",
-   "title": "新屋圖書館整建（客庄生活中心）",
-   "desc": "進度：4/20空間重塑工程開工，工期300日曆天。",
-   "source": "客新聞",
-   "url": "https://hakkanews.tw/2026/04/20/273126/",
-   "isNew": true,
-   "theme": "build"
+   "theme": "build",
+   "area": "其他地區重點"
   }
  ],
  "updated": "2026-12-17"
