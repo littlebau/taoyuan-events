@@ -138,5 +138,5 @@ function render(){
  }
  document.getElementById('main').innerHTML=h;
 }
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d.items;UPDATED=d.updated||'';document.getElementById('issueno').textContent=UPDATED?UPDATED.replaceAll('-',' / ')+' 號':'';render()});
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d.items;UPDATED=d.updated||'';document.getElementById('issueno').textContent=UPDATED?UPDATED.replaceAll('-',' / ')+' 號':'';render()});
 </script></body></html>
