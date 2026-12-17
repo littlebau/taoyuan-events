@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>桃園家人的新聞台｜重大建設・福利補助・交通・活動</title>
+<title>桃園家人的新聞台｜活動・重大建設・福利補助・交通</title>
 <style>
 :root{--paper:#f7f2e7;--ink:#26201a;--muted:#7a6a55;--line:#26201a;--hair:#c9b995;--accent:#a63d2a;--card:#fffdf7}
 *{box-sizing:border-box}
@@ -56,7 +56,7 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 @media(max-width:560px){.wrap{padding:20px 14px 56px}.stat b{flex-basis:38%}.datebox{min-width:58px}}
 </style></head><body><div class="wrap">
 <div class="issue"><span>Taoyuan Daily · 地方誌</span><span id="issueno"></span><span>每日更新</span></div>
-<header class="mast"><p class="kicker">重 大 建 設 ・ 福 利 補 助 ・ 交 通</p><h1>桃園家人的新聞台</h1><p class="sub">為家人準備、收集的桃園資料</p></header>
+<header class="mast"><p class="kicker">活 動 ・ 重 大 建 設 ・ 福 利 補 助</p><h1>桃園家人的新聞台</h1><p class="sub">為家人準備、收集的桃園資料</p></header>
 <div class="rule-double"></div>
 <p class="meta" id="srcinfo"></p>
 <div class="tabs"><p>點主題按鈕直接看</p>
@@ -66,13 +66,13 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 </div>
 <script>
 const THEMES=[
+ ["activity","活動","整個桃園，照日期排。"],
  ["build","重大建設追蹤","長期追蹤。"],
  ["welfare","福利補助","長期追蹤。"],
  ["traffic","交通消息",""],
- ["activity","活動","整個桃園，照日期排。"],
  ["event","事件公告",""]
 ];
-let DATA=[],UPDATED="",tab="build",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay="";
+let DATA=[],UPDATED="",tab="activity",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay="";
 const today=new Date();today.setHours(0,0,0,0);
 const fmt=d=>d.toISOString().slice(0,10);
 function alive(it){if(it.longTerm)return true;const e=new Date(it.end);e.setDate(e.getDate()+3);return e>=today}
