@@ -55,22 +55,22 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 @media(max-width:560px){.wrap{padding:20px 14px 56px}.stat b{flex-basis:38%}.datebox{min-width:58px}}
 </style></head><body><div class="wrap">
 <div class="issue"><span>Taoyuan Daily · 地方誌</span><span id="issueno"></span><span>每日更新</span></div>
-<header class="mast"><p class="kicker">重 大 建 設 ・ 退 休 養 老 ・ 交 通</p><h1>桃園家人的新聞台</h1><p class="sub">平鎮・內壢・龍岡・中壢・楊梅・青埔優先，點主題按鈕直接看</p></header>
+<header class="mast"><p class="kicker">重 大 建 設 ・ 退 休 養 老 ・ 交 通</p><h1>桃園家人的新聞台</h1><p class="sub">為家人準備、收集的桃園資料</p></header>
 <div class="rule-double"></div>
 <p class="meta" id="srcinfo"></p>
-<div class="tabs"><p>點下面的主題按鈕，就可以切換看不同的內容（按鈕會一直固定在上方，全部看得到）</p>
+<div class="tabs"><p>點主題按鈕直接看</p>
 <div class="btns" id="tabs"></div></div>
 <main id="main"></main>
-<p class="meta colophon">內容來源：桃園市政府網站、社群與新聞媒體公開報導。活動與事件結束三天後下架；重大建設、退休養老與長期政策長期追蹤不下架。時間與細節如有異動，以主辦單位公告為準。</p>
+<p class="meta colophon">來源：桃園市政府與新聞媒體公開報導，細節以主辦單位公告為準。</p>
 </div>
 <script>
 const THEMES=[
- ["build","重大建設追蹤","捷運、鐵路、公園、醫院社宅與機場等重大建設，長期追蹤不下架；每則寫目前進度與預計完成時間，有新里程碑（動土、招標、通車、完工）每日更新。依平鎮、內壢、龍岡、中壢、楊梅、青埔順序排，其他地區只挑重點。"],
- ["retire","退休養老","敬老愛心卡、假牙補助、敬老禮金、健保補助、長照與樂齡學習等老年人與退休族群政策；長期政策不下架，新消息排在前面。"],
- ["traffic","交通消息","公車、YouBike、停車場、交通管制與機場捷運、台鐵相關消息，新消息排在前面。"],
- ["policy","政策補助","托育、補助、福利與一般建設政策，新消息排在前面。"],
- ["activity","活動","整個桃園的活動都收，照日期排；先看今天進行中的，再看接下來的；下方附活動月曆，點日期看那天的活動。"],
- ["event","事件公告","停水、停電、施工管制等事件公告，新消息排在前面，結束三天後下架。"]
+ ["build","重大建設追蹤","長期追蹤。"],
+ ["retire","退休養老","長期追蹤。"],
+ ["traffic","交通消息",""],
+ ["policy","政策補助",""],
+ ["activity","活動","整個桃園，照日期排。"],
+ ["event","事件公告",""]
 ];
 let DATA=[],UPDATED="",tab="build",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay="";
 const today=new Date();today.setHours(0,0,0,0);
@@ -94,14 +94,14 @@ function calendar(){
  for(let d=1;d<=days;d++){const dt=new Date(calY,calM,d),ds=fmt(new Date(dt.getTime()-dt.getTimezoneOffset()*60000)),n=DATA.filter(i=>alive(i)&&themeOf(i)==='activity'&&overlaps(i,dt,dt)).length;
    cells+=`<button class="${selDay===ds?'on':''}" onclick="selDay='${ds}';render()">${d}${n?`<small>${n} 則</small>`:''}</button>`}
  const dayItems=selDay?DATA.filter(i=>alive(i)&&themeOf(i)==='activity'&&overlaps(i,new Date(selDay),new Date(selDay))):[];
- return `<h2>活動月曆</h2><p class="meta">點日期看那天的活動；數字＝當天活動則數。</p>
+ return `<h2>活動月曆</h2><p class="meta">點日期看那天的活動。</p>
  <div class="btns"><button onclick="calM--;if(calM<0){calM=11;calY--}render()">← 上個月</button><button class="on">${calY} 年 ${calM+1} 月</button><button onclick="calM++;if(calM>11){calM=0;calY++}render()">下個月 →</button></div>
  <div class="cal">${cells}</div>`+(selDay?`<h3>${selDay.replaceAll('-','/')} 的活動（${dayItems.length} 則）</h3>`+list(dayItems):'<p class="meta">尚未選日期。</p>');
 }
 function render(){
  const items=DATA.filter(alive);
  const byTheme=k=>items.filter(i=>themeOf(i)===k);
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、活動、事件公告，每日更新。地方消息依平鎮、內壢、龍岡、中壢、楊梅、青埔優先排序，其他地區只挑重點；活動整個桃園都收。目前收錄 ${items.length} 則，每則附來源連結。`;
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>`;
  document.getElementById('tabs').innerHTML=THEMES.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v} ${byTheme(k).length}</button>`).join('');
  const [k,name,intro]=THEMES.find(t=>t[0]===tab);
  const mine=byTheme(k);
