@@ -69,7 +69,7 @@ const THEMES=[
  ["retire","退休養老","敬老愛心卡、假牙補助、敬老禮金、健保補助、長照與樂齡學習等老年人與退休族群政策；長期政策不下架，新消息排在前面。"],
  ["traffic","交通消息","公車、YouBike、停車場、交通管制與機場捷運、台鐵相關消息，新消息排在前面。"],
  ["policy","政策補助","托育、補助、福利與一般建設政策，新消息排在前面。"],
- ["activity","本週活動","整個桃園的活動都收，照日期排；先看今天進行中的，再看接下來的；下方附活動月曆，點日期看那天的活動。"],
+ ["activity","活動","整個桃園的活動都收，照日期排；先看今天進行中的，再看接下來的；下方附活動月曆，點日期看那天的活動。"],
  ["event","事件公告","停水、停電、施工管制等事件公告，新消息排在前面，結束三天後下架。"]
 ];
 let DATA=[],UPDATED="",tab="build",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay="";
@@ -101,7 +101,7 @@ function calendar(){
 function render(){
  const items=DATA.filter(alive);
  const byTheme=k=>items.filter(i=>themeOf(i)===k);
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、本週活動、事件公告，每日更新。地方消息依平鎮、內壢、龍岡、中壢、楊梅、青埔優先排序，其他地區只挑重點；活動整個桃園都收。目前收錄 ${items.length} 則，每則附來源連結。`;
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、活動、事件公告，每日更新。地方消息依平鎮、內壢、龍岡、中壢、楊梅、青埔優先排序，其他地區只挑重點；活動整個桃園都收。目前收錄 ${items.length} 則，每則附來源連結。`;
  document.getElementById('tabs').innerHTML=THEMES.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v} ${byTheme(k).length}</button>`).join('');
  const [k,name,intro]=THEMES.find(t=>t[0]===tab);
  const mine=byTheme(k);
