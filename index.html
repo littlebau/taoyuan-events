@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>桃園大小事｜桃園的活動、政策與事件</title>
+<title>桃園家人的新聞台｜重大建設・退休養老・交通・活動</title>
 <style>
 :root{--paper:#f7f2e7;--ink:#26201a;--muted:#7a6a55;--line:#26201a;--hair:#c9b995;--accent:#a63d2a;--card:#fffdf7}
 *{box-sizing:border-box}
@@ -9,7 +9,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC
 .issue{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.28em;color:var(--muted);border-top:3px solid var(--line);padding-top:10px;text-transform:uppercase}
 .mast{text-align:center;border-bottom:1px solid var(--line);padding:18px 0 14px}
 .mast .kicker{font-size:12px;letter-spacing:.5em;color:var(--accent);margin:0 0 6px}
-h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,8vw,84px);letter-spacing:.08em;margin:0;line-height:1.1}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(34px,8vw,76px);letter-spacing:.08em;margin:0;line-height:1.1}
 .sub{font-family:"Noto Serif TC",serif;font-size:clamp(15px,2.4vw,19px);color:var(--muted);margin:10px 0 0;letter-spacing:.12em}
 .rule-double{border-bottom:4px double var(--line);height:6px;margin-bottom:18px}
 select{padding:10px 14px;border:1px solid var(--ink);border-radius:2px;background:var(--card);font-size:15px;color:var(--ink)}
@@ -55,7 +55,7 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 @media(max-width:560px){.wrap{padding:20px 14px 56px}.stat b{flex-basis:38%}.datebox{min-width:58px}}
 </style></head><body><div class="wrap">
 <div class="issue"><span>Taoyuan Daily · 地方誌</span><span id="issueno"></span><span>每日更新</span></div>
-<header class="mast"><p class="kicker">重 大 建 設 ・ 退 休 養 老 ・ 交 通</p><h1>桃園大小事</h1><p class="sub">點主題按鈕，直接看在意的大小事</p></header>
+<header class="mast"><p class="kicker">重 大 建 設 ・ 退 休 養 老 ・ 交 通</p><h1>桃園家人的新聞台</h1><p class="sub">平鎮・內壢・龍岡・中壢・楊梅・青埔優先，點主題按鈕直接看</p></header>
 <div class="rule-double"></div>
 <p class="meta" id="srcinfo"></p>
 <div class="tabs"><p>點下面的主題按鈕，就可以切換看不同的內容（按鈕會一直固定在上方，全部看得到）</p>
@@ -66,11 +66,11 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 </div>
 <script>
 const THEMES=[
- ["build","重大建設追蹤","捷運、鐵路、公園、醫院社宅與機場等重大建設，長期追蹤不下架；每則寫目前進度與預計完成時間，有新里程碑（動土、招標、通車、完工）每日更新。"],
+ ["build","重大建設追蹤","捷運、鐵路、公園、醫院社宅與機場等重大建設，長期追蹤不下架；每則寫目前進度與預計完成時間，有新里程碑（動土、招標、通車、完工）每日更新。依平鎮、內壢、龍岡、中壢、楊梅、青埔順序排，其他地區只挑重點。"],
  ["retire","退休養老","敬老愛心卡、假牙補助、敬老禮金、健保補助、長照與樂齡學習等老年人與退休族群政策；長期政策不下架，新消息排在前面。"],
  ["traffic","交通消息","公車、YouBike、停車場、交通管制與機場捷運、台鐵相關消息，新消息排在前面。"],
  ["policy","政策補助","托育、補助、福利與一般建設政策，新消息排在前面。"],
- ["activity","本週活動","桃園近期的活動，先看今天進行中的，再看接下來的；下方附活動月曆，點日期看那天的活動。"],
+ ["activity","本週活動","整個桃園的活動都收，照日期排；先看今天進行中的，再看接下來的；下方附活動月曆，點日期看那天的活動。"],
  ["event","事件公告","停水、停電、施工管制等事件公告，新消息排在前面，結束三天後下架。"]
 ];
 let DATA=[],UPDATED="",tab="build",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay="";
@@ -80,8 +80,12 @@ function alive(it){if(it.longTerm)return true;const e=new Date(it.end);e.setDate
 function themeOf(it){return it.theme||(it.cat==='重大建設'?'build':it.sub==='敬老'?'retire':it.sub==='交通'?'traffic':it.cat==='活動'?'activity':it.cat==='事件'?'event':'policy')}
 function status(it){const st=new Date(it.start),en=new Date(it.end);return st>today?'即將開始':(en<today?'已結束':'進行中')}
 function overlaps(it,a,b){return new Date(it.start)<=b&&new Date(it.end)>=a}
+const AREA_ORDER=['平鎮','內壢','龍岡','中壢','楊梅','青埔','全市','其他地區重點'];
+function areaOf(it){if(it.area)return it.area;const t=it.title+it.place;if(t.includes('青埔'))return'青埔';if(t.includes('平鎮'))return'平鎮';if(t.includes('內壢'))return'內壢';if(t.includes('龍岡'))return'龍岡';if(it.district==='中壢區')return'中壢';if(it.district==='楊梅區')return'楊梅';if(it.district==='全市')return'全市';return'其他地區重點'}
+function sortArea(a,b){return (AREA_ORDER.indexOf(areaOf(a))-AREA_ORDER.indexOf(areaOf(b)))||(b.isNew-a.isNew)||(new Date(b.start)-new Date(a.start))}
 function sortNew(a,b){return (b.isNew-a.isNew)||(new Date(b.start)-new Date(a.start))}
-function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${it.district}</span><span class="tag">${status(it)}</span>
+function grouped(items){return AREA_ORDER.filter(a=>items.some(i=>areaOf(i)===a)).map(a=>`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">${a}（${items.filter(i=>areaOf(i)===a).length} 則）</h3>`+list(items.filter(i=>areaOf(i)===a).sort(sortArea))).join('')}
+function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${areaOf(it)}</span><span class="tag">${it.district}</span><span class="tag">${status(it)}</span>
 <h3>${it.title}</h3><p>${it.desc}</p><p class="meta">${it.theme==='build'?'預計完成：':'時間：'}${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・更新 ${UPDATED.replaceAll('-','/')}</p>
 <button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
 function list(items){return items.length?items.map(card).join(''):'<div class="card">目前這個主題沒有資料。</div>'}
@@ -98,22 +102,19 @@ function calendar(){
 function render(){
  const items=DATA.filter(alive);
  const byTheme=k=>items.filter(i=>themeOf(i)===k);
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、本週活動、事件公告，每日更新。目前收錄 ${items.length} 則，每則附來源連結與更新日期。`;
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、本週活動、事件公告，每日更新。地方消息依平鎮、內壢、龍岡、中壢、楊梅、青埔優先排序，其他地區只挑重點；活動整個桃園都收。目前收錄 ${items.length} 則，每則附來源連結與更新日期。`;
  document.getElementById('tabs').innerHTML=THEMES.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v} ${byTheme(k).length}</button>`).join('');
  const [k,name,intro]=THEMES.find(t=>t[0]===tab);
  const mine=byTheme(k);
  let h=`<h2>${name}</h2><p class="meta">${intro}共 ${mine.length} 則。</p>`;
- if(k==='build'){
-   const groups=[...new Set(mine.map(i=>i.sub||'其他'))];
-   h+=groups.map(g=>`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">${g}</h3>`+list(mine.filter(i=>(i.sub||'其他')===g))).join('');
- }else if(k==='activity'){
+ if(k==='activity'){
    const t=mine.filter(i=>overlaps(i,today,today));
    const rest=mine.filter(i=>!overlaps(i,today,today)).sort(sortNew);
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">今天的活動（${t.length} 則）</h3>`+list(t);
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">接下來的活動（${rest.length} 則）</h3>`+list(rest);
    h+=calendar();
  }else{
-   h+=list([...mine].sort(sortNew));
+   h+=grouped(mine);
  }
  document.getElementById('main').innerHTML=h;
 }
