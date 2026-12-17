@@ -13,7 +13,8 @@ h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(34px,8vw,76
 .sub{font-family:"Noto Serif TC",serif;font-size:clamp(15px,2.4vw,19px);color:var(--muted);margin:10px 0 0;letter-spacing:.12em}
 .rule-double{border-bottom:4px double var(--line);height:6px;margin-bottom:18px}
 select{padding:10px 14px;border:1px solid var(--ink);border-radius:2px;background:var(--card);font-size:15px;color:var(--ink)}
-#srcinfo{border-left:3px solid var(--accent);padding-left:12px}
+#srcinfo{border-left:3px solid var(--accent);padding-left:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.daily{display:inline-block;background:var(--accent);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;letter-spacing:.24em;padding:4px 16px 4px 20px;border-radius:2px}
 .tabs{position:sticky;top:0;background:var(--paper);padding:12px 0 10px;z-index:5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
 .tabs p{margin:0 0 10px;color:var(--muted);font-size:13px;letter-spacing:.08em}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -101,7 +102,7 @@ function calendar(){
 function render(){
  const items=DATA.filter(alive);
  const byTheme=k=>items.filter(i=>themeOf(i)===k);
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>`;
+ document.getElementById('srcinfo').innerHTML=`<span class="daily">每日更新</span><span>資料更新：<b>${UPDATED.replaceAll('-','/')}</b></span>`;
  document.getElementById('tabs').innerHTML=THEMES.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v} ${byTheme(k).length}</button>`).join('');
  const [k,name,intro]=THEMES.find(t=>t[0]===tab);
  const mine=byTheme(k);
