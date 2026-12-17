@@ -8,7 +8,7 @@
    "id": "e1",
    "isNew": false,
    "place": "楊梅休閒農業區花田（楊湖路三段239號對面）",
-   "source": "桃園市政府／LINE GO整理",
+   "source": "LINE GO整理",
    "start": "2026-12-05",
    "time": "12/5–12/20",
    "title": "2026 桃園仙草嘉年華－佩佩的紫花園探險",
@@ -40,7 +40,7 @@
    "id": "e3",
    "isNew": true,
    "place": "桃園市客家文化館",
-   "source": "桃園市政府客家事務局",
+   "source": "LINE GO整理",
    "start": "2026-12-19",
    "time": "12/19–12/20 下午",
    "title": "桃園市客家文化館開館「聚星唱客」音樂會",
@@ -56,7 +56,7 @@
    "id": "e4",
    "isNew": true,
    "place": "中原文創園區14倉",
-   "source": "中原文創園區",
+   "source": "LINE GO整理",
    "start": "2026-12-19",
    "time": "12/19–12/20、12/25–12/27 10:00–17:00",
    "title": "中原文創聖誕節活動《逃跑薑餅人》",
@@ -88,7 +88,7 @@
    "id": "e6",
    "isNew": true,
    "place": "桃園展演中心",
-   "source": "桃園市政府文化局",
+   "source": "桃園市政府活動月曆",
    "start": "2026-12-19",
    "time": "12/19–12/20",
    "title": "故事工廠《婚禮上的小抄》",
@@ -104,7 +104,7 @@
    "id": "e7",
    "isNew": true,
    "place": "航空城博物館園區",
-   "source": "桃園觀光導覽網",
+   "source": "LINE GO整理",
    "start": "2026-12-19",
    "time": "12/19",
    "title": "宋坤傳藝《酬神》擊樂表演",
@@ -168,7 +168,7 @@
    "id": "e11",
    "isNew": false,
    "place": "中壢藝術館",
-   "source": "桃園市政府",
+   "source": "桃園市政府活動月曆",
    "start": "2026-12-09",
    "time": "至12/20（週一休館）",
    "title": "中壢國中、自強國中美術班畢業展",
@@ -206,7 +206,8 @@
    "title": "準公共托育收費上限明年增1000元，市府全額補貼",
    "url": "https://money.udn.com/money/story/12622/9914896?from=edn_search_result",
    "theme": "policy",
-   "area": "全市"
+   "area": "全市",
+   "longTerm": true
   },
   {
    "cat": "政策",
@@ -239,7 +240,8 @@
    "title": "環保志工觀摩經費與膳食補助明年調高",
    "url": "https://udn.com/news/story/7324/9933183?list_ch2_index",
    "theme": "policy",
-   "area": "全市"
+   "area": "全市",
+   "longTerm": true
   },
   {
    "cat": "事件",
@@ -304,7 +306,8 @@
    "url": "https://news.ltn.com.tw/news/Taoyuan/breakingnews/5670613",
    "isNew": true,
    "theme": "policy",
-   "area": "平鎮"
+   "area": "平鎮",
+   "longTerm": true
   },
   {
    "id": "c4",
@@ -321,7 +324,8 @@
    "url": "https://news.ltn.com.tw/news/Taoyuan/breakingnews/5664017",
    "isNew": true,
    "theme": "policy",
-   "area": "平鎮"
+   "area": "平鎮",
+   "longTerm": true
   },
   {
    "id": "c5",
@@ -338,7 +342,8 @@
    "url": "https://www.cna.com.tw/news/aloc/202612020197.aspx",
    "isNew": true,
    "theme": "policy",
-   "area": "全市"
+   "area": "全市",
+   "longTerm": true
   },
   {
    "id": "t1",
@@ -355,7 +360,8 @@
    "url": "https://news.ltn.com.tw/news/life/breakingnews/5673175",
    "isNew": true,
    "theme": "traffic",
-   "area": "全市"
+   "area": "全市",
+   "longTerm": true
   },
   {
    "id": "t3",
@@ -389,7 +395,8 @@
    "url": "https://udn.com/news/story/7324/9793882?from=udn-referralnews_ch2artbottom",
    "isNew": true,
    "theme": "traffic",
-   "area": "青埔"
+   "area": "青埔",
+   "longTerm": true
   },
   {
    "id": "s1",
@@ -404,7 +411,7 @@
    "desc": "65歲以上設籍滿1年（原住民55歲以上），全口活動假牙最高4萬4000元、單顎2萬2000元，須先經合約院所評估審核。",
    "source": "風傳媒整理",
    "url": "https://www.storm.mg/article/11188355",
-   "isNew": true,
+   "isNew": false,
    "theme": "retire",
    "longTerm": true,
    "area": "全市"
@@ -414,7 +421,7 @@
    "cat": "政策",
    "sub": "敬老",
    "district": "全市",
-   "start": "2027-01-01",
+   "start": "2026-01-01",
    "end": "2027-12-31",
    "time": "春節、端午、中秋、重陽各發一次",
    "place": "戶籍所在地區公所社會課",
@@ -422,7 +429,7 @@
    "desc": "65歲以上設籍滿6個月（原住民55歲以上），三節與重陽各2500元，99歲以上人瑞重陽2萬元，節前匯入帳戶。",
    "source": "風傳媒整理",
    "url": "https://www.storm.mg/article/11188355",
-   "isNew": true,
+   "isNew": false,
    "theme": "retire",
    "longTerm": true,
    "area": "全市"
@@ -432,7 +439,7 @@
    "cat": "政策",
    "sub": "敬老",
    "district": "全市",
-   "start": "2027-01-01",
+   "start": "2026-01-01",
    "end": "2027-12-31",
    "time": "每月補助，免申請",
    "place": "桃園市全市",
@@ -440,7 +447,7 @@
    "desc": "設籍實住滿1年、綜所稅率未達20%者，市府每月直接代繳健保費，每人最高826元，不用跑流程。",
    "source": "風傳媒整理",
    "url": "https://www.storm.mg/article/11188355",
-   "isNew": true,
+   "isNew": false,
    "theme": "retire",
    "longTerm": true,
    "area": "全市"
@@ -476,7 +483,7 @@
    "desc": "13區設置樂齡學習中心，55歲以上參加；長青學苑供60歲以上長者，課程含英日語、書法繪畫、手機平板、太極拳等。",
    "source": "桃園市政府",
    "url": "https://sdgs.tycg.gov.tw/News_Content.aspx?n=17891&s=1261484",
-   "isNew": true,
+   "isNew": false,
    "theme": "retire",
    "longTerm": true,
    "area": "全市"
@@ -513,7 +520,7 @@
    "desc": "進度：地下段施工中，含G10中正大興、G09中正力行、G08景福宮。",
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202508050187.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -531,7 +538,7 @@
    "desc": "進度：GC02標10條潛盾隧道施工中，預計2027年全部貫通；G07桃園車站轉乘台鐵。",
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202508050187.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -549,7 +556,7 @@
    "desc": "進度：施工階段，G19銜接機場捷運A16橫山站。",
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aspt/202504130012.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -603,7 +610,7 @@
    "desc": "進度：計畫進度74.20%（至11/30），月台與系統設備施工中。",
    "source": "交通部",
    "url": "https://www.motc.gov.tw/ch/app/data/view?module=news&id=14&serno=0b591f16-170e-484f-866f-96f295acb8d9",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -621,7 +628,7 @@
    "desc": "進度：施工中，與台鐵地下化中壢站、綠線延伸中壢G25共構三鐵轉乘。",
    "source": "桃園市捷運工程局",
    "url": "https://dorts.tycg.gov.tw/cp.aspx?n=23173",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "中壢"
   },
@@ -639,7 +646,7 @@
    "desc": "進度：整體實際進度37.35%（至11/30），修正計畫8月核定，總經費約1817億元，全長17.95公里。第一階段鳳鳴、桃園、內壢、中壢、平鎮站2033年1月通車；第二階段中路、桃園醫院、中原站2034年9月通車。",
    "source": "交通部鐵道局／中央社",
    "url": "https://www.cna.com.tw/news/ahel/202410090445.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "平鎮"
   },
@@ -657,7 +664,7 @@
    "desc": "進度：平鎮臨時站10/3已通車啟用分流中壢站；地下永久站施工中。",
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/ahel/202610030094.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "平鎮"
   },
@@ -675,7 +682,7 @@
    "desc": "進度：區段徵收公共工程完成、滯洪池11月底完工；體育園區（大巨蛋）BOT招商收件至12/31，尚未動工。",
    "source": "桃園電子報",
    "url": "https://www.mnews.tw/external/tyenews_1428493",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "中壢"
   },
@@ -693,7 +700,7 @@
    "desc": "進度：主體建築與主要機電預計2026年底大致完成，2027年內部裝修；人行空橋已驗收。",
    "source": "桃園市政府文化局",
    "url": "https://culture.tycg.gov.tw/News_Content.aspx?n=11103&s=1916371",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "青埔"
   },
@@ -711,7 +718,7 @@
    "desc": "進度：分區施工、分期開放，以奧爾森林學堂為主題改造遊戲區等設施。",
    "source": "桃園觀光導覽網",
    "url": "https://travel.tycg.gov.tw/zh-tw/event/news/6596",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -729,7 +736,7 @@
    "desc": "進度：仍在市地重劃，預計2030年底完成土地點交，場館興建時程未定。",
    "source": "桃園電子報",
    "url": "https://www.mnews.tw/external/tyenews_1392566",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -747,7 +754,7 @@
    "desc": "進度：都市計畫變更11月核定公告，下一步設計招標與土地取得，目標2028年底前動工。",
    "source": "聯合新聞網",
    "url": "https://udn.com/news/amp/story/7324/9885846",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -765,7 +772,7 @@
    "desc": "進度：11/11動土，首座動工分院與341戶社宅共構。醫療棟力拚2029年底啟用、社宅2030年底完工入住。",
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202611110285.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -783,7 +790,7 @@
    "desc": "進度：三案10月同步開工合計973戶；全市目標2030年累計完工1萬戶。",
    "source": "蕃新聞／桃園市政府",
    "url": "https://n.yam.com/Article/20261015198955",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "中壢"
   },
@@ -801,7 +808,7 @@
    "desc": "進度：總進度約91%（至11/24），室內裝修中，行李系統已建置。",
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/ahel/202611240136.aspx",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   },
@@ -819,7 +826,7 @@
    "desc": "進度：最後搬遷期限2026/12/31；機場園區與附近地區安置方案仍有爭議，整體完工年份未有官方一致說法。",
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/politics/breakingnews/5672460",
-   "isNew": true,
+   "isNew": false,
    "theme": "build",
    "area": "其他地區重點"
   }
