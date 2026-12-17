@@ -71,7 +71,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const fmt=d=>d.toISOString().slice(0,10);
 function alive(it){const e=new Date(it.end);e.setDate(e.getDate()+3);return e>=today}
 function inDist(it){return !selDist||it.district===selDist}
-function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.isNew?'<span class="tag new">本週新增</span>':''}<span class="tag">${it.district}</span>
+function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}<span class="tag">${it.district}</span>
 <h3>${it.title}</h3><p>${it.desc}</p><p class="meta">時間：${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・更新 ${UPDATED.replaceAll('-','/')}</p>
 <button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
 function list(items){return items.length?items.map(card).join(''):'<div class="card">目前沒有符合的資料。</div>'}
@@ -80,7 +80,7 @@ function status(it){const st=new Date(it.start),en=new Date(it.end);return st>to
 function overlaps(it,a,b){return new Date(it.start)<=b&&new Date(it.end)>=a}
 function render(){
  const items=DATA.filter(alive),c=counts();
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・整合桃園市 13 個行政區的活動、政策與事件，每日更新，可依行政區地圖與日期月曆查詢。目前收錄 ${DATA.length} 則（近期列表顯示 ${items.length} 則），每則附來源連結與更新日期。`;
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・整合桃園市 13 個行政區的活動、政策與事件（含建設、交通與敬老退休政策），每日更新，可依行政區地圖與日期月曆查詢。目前收錄 ${DATA.length} 則（近期列表顯示 ${items.length} 則），每則附來源連結與更新日期。`;
  const tabs=[["home","最新資訊"],["dist","查行政區"],["today","今天的活動"],["cal","活動月曆"],["stats","行政區統計"],["recent","近期大小事"]];
  document.getElementById('tabs').innerHTML=tabs.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
  let h='';
