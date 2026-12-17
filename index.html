@@ -61,8 +61,7 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 <div class="tabs"><p>點下面的主題按鈕，就可以切換看不同的內容（按鈕會一直固定在上方，全部看得到）</p>
 <div class="btns" id="tabs"></div></div>
 <main id="main"></main>
-<div class="sponsor">SPONSOR<br>贊助區塊（保留空位）</div>
-<p class="meta colophon">內容來源：桃園市政府網站、社群與新聞媒體公開報導。活動與事件結束三天後下架；重大建設與退休養老長期政策長期追蹤不下架。時間與細節如有異動，以主辦單位公告為準。</p>
+<p class="meta colophon">內容來源：桃園市政府網站、社群與新聞媒體公開報導。活動與事件結束三天後下架；重大建設、退休養老與長期政策長期追蹤不下架。時間與細節如有異動，以主辦單位公告為準。</p>
 </div>
 <script>
 const THEMES=[
@@ -85,16 +84,16 @@ function areaOf(it){if(it.area)return it.area;const t=it.title+it.place;if(t.inc
 function sortArea(a,b){return (AREA_ORDER.indexOf(areaOf(a))-AREA_ORDER.indexOf(areaOf(b)))||(b.isNew-a.isNew)||(new Date(b.start)-new Date(a.start))}
 function sortNew(a,b){return (b.isNew-a.isNew)||(new Date(b.start)-new Date(a.start))}
 function grouped(items){return AREA_ORDER.filter(a=>items.some(i=>areaOf(i)===a)).map(a=>`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">${a}（${items.filter(i=>areaOf(i)===a).length} 則）</h3>`+list(items.filter(i=>areaOf(i)===a).sort(sortArea))).join('')}
-function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${areaOf(it)}</span><span class="tag">${it.district}</span><span class="tag">${status(it)}</span>
-<h3>${it.title}</h3><p>${it.desc}</p><p class="meta">${it.theme==='build'?'預計完成：':'時間：'}${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・更新 ${UPDATED.replaceAll('-','/')}</p>
+function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${areaOf(it)}</span>${it.district!==areaOf(it)&&it.district!=='全市'&&areaOf(it)!=='其他地區重點'?`<span class="tag">${it.district}</span>`:''}${it.theme==='build'?'':`<span class="tag">${status(it)}</span>`}
+<h3>${it.title}</h3><p>${it.desc}</p><p class="meta">${it.theme==='build'?'預計完成：':'時間：'}${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・資料更新 ${UPDATED.replaceAll('-','/')}</p>
 <button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
 function list(items){return items.length?items.map(card).join(''):'<div class="card">目前這個主題沒有資料。</div>'}
 function calendar(){
  const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),lead=first.getDay();
  let cells=['日','一','二','三','四','五','六'].map(d=>`<div class="dow">${d}</div>`).join('')+'<span class="blank"></span>'.repeat(lead);
- for(let d=1;d<=days;d++){const dt=new Date(calY,calM,d),ds=fmt(new Date(dt.getTime()-dt.getTimezoneOffset()*60000)),n=DATA.filter(i=>themeOf(i)==='activity'&&overlaps(i,dt,dt)).length;
+ for(let d=1;d<=days;d++){const dt=new Date(calY,calM,d),ds=fmt(new Date(dt.getTime()-dt.getTimezoneOffset()*60000)),n=DATA.filter(i=>alive(i)&&themeOf(i)==='activity'&&overlaps(i,dt,dt)).length;
    cells+=`<button class="${selDay===ds?'on':''}" onclick="selDay='${ds}';render()">${d}${n?`<small>${n} 則</small>`:''}</button>`}
- const dayItems=selDay?DATA.filter(i=>themeOf(i)==='activity'&&overlaps(i,new Date(selDay),new Date(selDay))):[];
+ const dayItems=selDay?DATA.filter(i=>alive(i)&&themeOf(i)==='activity'&&overlaps(i,new Date(selDay),new Date(selDay))):[];
  return `<h2>活動月曆</h2><p class="meta">點日期看那天的活動；數字＝當天活動則數。</p>
  <div class="btns"><button onclick="calM--;if(calM<0){calM=11;calY--}render()">← 上個月</button><button class="on">${calY} 年 ${calM+1} 月</button><button onclick="calM++;if(calM>11){calM=0;calY++}render()">下個月 →</button></div>
  <div class="cal">${cells}</div>`+(selDay?`<h3>${selDay.replaceAll('-','/')} 的活動（${dayItems.length} 則）</h3>`+list(dayItems):'<p class="meta">尚未選日期。</p>');
@@ -102,14 +101,14 @@ function calendar(){
 function render(){
  const items=DATA.filter(alive);
  const byTheme=k=>items.filter(i=>themeOf(i)===k);
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、本週活動、事件公告，每日更新。地方消息依平鎮、內壢、龍岡、中壢、楊梅、青埔優先排序，其他地區只挑重點；活動整個桃園都收。目前收錄 ${items.length} 則，每則附來源連結與更新日期。`;
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・按你在意的主題分好：重大建設追蹤、退休養老、交通消息、政策補助、本週活動、事件公告，每日更新。地方消息依平鎮、內壢、龍岡、中壢、楊梅、青埔優先排序，其他地區只挑重點；活動整個桃園都收。目前收錄 ${items.length} 則，每則附來源連結。`;
  document.getElementById('tabs').innerHTML=THEMES.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v} ${byTheme(k).length}</button>`).join('');
  const [k,name,intro]=THEMES.find(t=>t[0]===tab);
  const mine=byTheme(k);
  let h=`<h2>${name}</h2><p class="meta">${intro}共 ${mine.length} 則。</p>`;
  if(k==='activity'){
    const t=mine.filter(i=>overlaps(i,today,today));
-   const rest=mine.filter(i=>!overlaps(i,today,today)).sort(sortNew);
+   const rest=mine.filter(i=>!overlaps(i,today,today)).sort((a,b)=>new Date(a.start)-new Date(b.start));
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">今天的活動（${t.length} 則）</h3>`+list(t);
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">接下來的活動（${rest.length} 則）</h3>`+list(rest);
    h+=calendar();
