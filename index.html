@@ -81,9 +81,13 @@ function status(it){const st=new Date(it.start),en=new Date(it.end);return st>to
 function overlaps(it,a,b){return new Date(it.start)<=b&&new Date(it.end)>=a}
 const AREA_ORDER=['平鎮','內壢','龍岡','中壢','楊梅','青埔','全市','其他地區重點'];
 function areaOf(it){if(it.area)return it.area;const t=it.title+it.place;if(t.includes('青埔'))return'青埔';if(t.includes('平鎮'))return'平鎮';if(t.includes('內壢'))return'內壢';if(t.includes('龍岡'))return'龍岡';if(it.district==='中壢區')return'中壢';if(it.district==='楊梅區')return'楊梅';if(it.district==='全市')return'全市';return'其他地區重點'}
-function sortArea(a,b){return (AREA_ORDER.indexOf(areaOf(a))-AREA_ORDER.indexOf(areaOf(b)))||(b.isNew-a.isNew)||(new Date(b.start)-new Date(a.start))}
+function sortArea(a,b){return (AREA_ORDER.indexOf(areaOf(a))-AREA_ORDER.indexOf(areaOf(b)))||(new Date(b.updated||b.start)-new Date(a.updated||a.start))}
 function sortNew(a,b){return (b.isNew-a.isNew)||(new Date(b.start)-new Date(a.start))}
-function grouped(items){return AREA_ORDER.filter(a=>items.some(i=>areaOf(i)===a)).map(a=>`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">${a}（${items.filter(i=>areaOf(i)===a).length} 則）</h3>`+list(items.filter(i=>areaOf(i)===a).sort(sortArea))).join('')}
+function grouped(items){
+ const layer=(arr,label)=>arr.length?`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">${label}（${arr.length} 則）</h3>`+AREA_ORDER.filter(a=>arr.some(i=>areaOf(i)===a)).map(a=>`<p class="meta" style="margin:16px 0 0"><b>${a}</b></p>`+list(arr.filter(i=>areaOf(i)===a).sort(sortArea))).join(''):'';
+ const fresh=items.filter(i=>i.isNew),rest=items.filter(i=>!i.isNew);
+ return layer(fresh,'本週更新')+layer(rest,rest.length&&rest.every(i=>i.longTerm)?'長期追蹤':'其他消息');
+}
 function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${areaOf(it)}</span>${it.district!==areaOf(it)&&it.district!=='全市'&&areaOf(it)!=='其他地區重點'?`<span class="tag">${it.district}</span>`:''}${it.theme==='build'?'':`<span class="tag">${status(it)}</span>`}
 <h3>${it.title}</h3><p>${it.desc}</p><p class="meta">${it.theme==='build'?'進度：':'時間：'}${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・資料更新 ${UPDATED.replaceAll('-','/')}</p>
 <button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
@@ -108,7 +112,7 @@ function render(){
  let h=`<h2>${name}</h2><p class="meta">${intro}共 ${mine.length} 則。</p>`;
  if(k==='activity'){
    const t=mine.filter(i=>overlaps(i,today,today));
-   const rest=mine.filter(i=>!overlaps(i,today,today)).sort((a,b)=>new Date(a.start)-new Date(b.start));
+   const rest=mine.filter(i=>!overlaps(i,today,today)).sort((a,b)=>(b.isNew-a.isNew)||(new Date(a.start)-new Date(b.start)));
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">今天的活動（${t.length} 則）</h3>`+list(t);
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">接下來的活動（${rest.length} 則）</h3>`+list(rest);
    h+=calendar();
