@@ -52,13 +52,18 @@ a{color:var(--accent);text-underline-offset:3px}
 .cal button.on small{color:var(--paper)}
 .cal .blank{visibility:hidden}
 label{margin-right:14px;font-size:14px;letter-spacing:.08em}
+.cardimg{width:100%;max-height:240px;object-fit:cover;display:block;margin:10px 0 4px;border:1px solid var(--hair)}
+.imgcap{color:var(--muted);font-size:12px;margin:0 0 6px}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0}.prog .bar{height:8px}.prog b{color:var(--accent);white-space:nowrap}
+.alert{border:2px solid var(--accent);color:var(--accent);padding:10px 14px;margin:14px 0 0;font-weight:700;background:#fff8ec}
+.tag.watch{background:var(--accent);border-color:var(--accent);color:#fff}
 .colophon{border-top:3px solid var(--line);margin-top:44px;padding-top:14px}
 @media(max-width:560px){.wrap{padding:20px 14px 56px}.stat b{flex-basis:38%}.datebox{min-width:58px}}
 </style></head><body><div class="wrap">
 <div class="issue"><span>Taoyuan Daily · 地方誌</span><span id="issueno"></span><span>每日更新</span></div>
 <header class="mast"><p class="kicker">活 動 ・ 重 大 建 設 ・ 福 利 補 助</p><h1>桃園家人的新聞台</h1><p class="sub">為家人準備、收集的桃園資料</p></header>
 <div class="rule-double"></div>
-<p class="meta" id="srcinfo"></p>
+<p class="meta" id="srcinfo"></p><div id="alert"></div>
 <div class="tabs"><p>點主題按鈕直接看</p>
 <div class="btns" id="tabs"></div></div>
 <main id="main"></main>
@@ -66,7 +71,7 @@ label{margin-right:14px;font-size:14px;letter-spacing:.08em}
 </div>
 <script>
 const THEMES=[
- ["activity","活動","整個桃園，照日期排。"],
+ ["activity","活動","桃園進行中的活動，整個桃園都收。"],
  ["build","重大建設追蹤","長期追蹤。"],
  ["welfare","福利補助","長期追蹤。"],
  ["traffic","交通消息",""],
@@ -88,9 +93,14 @@ function grouped(items){
  const fresh=items.filter(i=>i.isNew),rest=items.filter(i=>!i.isNew);
  return layer(fresh,'本週更新')+layer(rest,rest.length&&rest.every(i=>i.longTerm)?'長期追蹤':'其他消息');
 }
-function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${areaOf(it)}</span>${it.district!==areaOf(it)&&it.district!=='全市'&&areaOf(it)!=='其他地區重點'?`<span class="tag">${it.district}</span>`:''}${it.theme==='build'?'':`<span class="tag">${status(it)}</span>`}
-<h3>${it.title}</h3><p>${it.desc}</p><p class="meta">${it.theme==='build'?'進度：':'時間：'}${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・資料更新 ${UPDATED.replaceAll('-','/')}</p>
-<button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
+function esc(t){return String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')}
+function shareItem(idx){const it=DATA[idx];const text=`${it.title}
+時間：${it.time}
+地點：${it.place}
+${it.url}`;if(navigator.share){navigator.share({title:it.title,text,url:it.url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('已複製分享文字'))}else{alert(text)}}
+function card(it){const idx=DATA.indexOf(it);return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.watch?'<span class="tag watch">出遊可以關注</span>':''}${it.isNew?'<span class="tag new">本週新增</span>':''}${it.longTerm?'<span class="tag">長期追蹤</span>':''}<span class="tag">${areaOf(it)}</span>${it.district!==areaOf(it)&&it.district!=='全市'&&areaOf(it)!=='其他地區重點'?`<span class="tag">${it.district}</span>`:''}${it.theme==='build'?'':`<span class="tag">${status(it)}</span>`}
+<h3>${it.title}</h3>${it.image?`<img class="cardimg" src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" onerror="this.style.display='none'"><p class="imgcap">圖片來源：${esc(it.imageSource||it.source)}</p>`:''}<p>${it.desc}</p>${it.watchReason?`<p class="meta"><b>關注理由：</b>${it.watchReason}</p>`:''}${typeof it.progress==='number'?`<div class="prog"><div class="bar"><i style="width:${it.progress}%"></i></div><b>${it.progress}%</b></div>`:''}<p class="meta">${it.theme==='build'?'進度：':'時間：'}${it.time}<br>地點：${it.place}${it.apply?`<br><b>申請／發放：</b>${it.apply}`:''}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・資料更新 ${UPDATED.replaceAll('-','/')}</p>
+<button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="shareItem(${idx})">分享</button></article>`}
 function list(items){return items.length?items.map(card).join(''):'<div class="card">目前這個主題沒有資料。</div>'}
 function calendar(){
  const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),lead=first.getDay();
@@ -106,13 +116,17 @@ function render(){
  const items=DATA.filter(alive);
  const byTheme=k=>items.filter(i=>themeOf(i)===k);
  document.getElementById('srcinfo').innerHTML=`<span class="daily">每日更新</span><span>資料更新：<b>${UPDATED.replaceAll('-','/')}</b></span>`;
+ const life=['平鎮','內壢','龍岡','中壢','楊梅','青埔'];const urgent=items.filter(i=>themeOf(i)==='event'&&life.includes(areaOf(i))&&overlaps(i,today,today));document.getElementById('alert').innerHTML=urgent.length?`<p class="alert">生活範圍提醒：${urgent.map(i=>`<a href="${i.url}" target="_blank" rel="noopener">${i.title}</a>`).join('；')}</p>`:'';
  document.getElementById('tabs').innerHTML=THEMES.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v} ${byTheme(k).length}</button>`).join('');
  const [k,name,intro]=THEMES.find(t=>t[0]===tab);
  const mine=byTheme(k);
- let h=`<h2>${name}</h2><p class="meta">${intro}共 ${mine.length} 則。</p>`;
+ let h=`<h2>${k==='activity'?'桃園進行中的活動':name}</h2><p class="meta">${intro}共 ${mine.length} 則。</p>`;
  if(k==='activity'){
-   const t=mine.filter(i=>overlaps(i,today,today));
-   const rest=mine.filter(i=>!overlaps(i,today,today)).sort((a,b)=>(b.isNew-a.isNew)||(new Date(a.start)-new Date(b.start)));
+   const watch=mine.filter(i=>i.watch).sort((a,b)=>new Date(a.end)-new Date(b.end));
+   const others=mine.filter(i=>!i.watch);
+   const t=others.filter(i=>overlaps(i,today,today));
+   const rest=others.filter(i=>!overlaps(i,today,today)).sort((a,b)=>(b.isNew-a.isNew)||(new Date(a.start)-new Date(b.start)));
+   h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">出遊可以關注（${watch.length} 則）</h3>`+list(watch);
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">今天的活動（${t.length} 則）</h3>`+list(t);
    h+=`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">接下來的活動（${rest.length} 則）</h3>`+list(rest);
    h+=calendar();
