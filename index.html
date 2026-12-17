@@ -69,10 +69,10 @@ const DIST=["桃園區","中壢區","平鎮區","八德區","楊梅區","蘆竹�
 let DATA=[],UPDATED="",selDist="",tab="home",cat="全部",when="全部時間",statMode="month",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay="";
 const today=new Date();today.setHours(0,0,0,0);
 const fmt=d=>d.toISOString().slice(0,10);
-function alive(it){const e=new Date(it.end);e.setDate(e.getDate()+3);return e>=today}
+function alive(it){if(it.longTerm)return true;const e=new Date(it.end);e.setDate(e.getDate()+3);return e>=today}
 function inDist(it){return !selDist||it.district===selDist}
 function card(it){return `<article class="card"><span class="tag">${it.cat}</span>${it.sub?`<span class="tag">${it.sub}</span>`:''}${it.isNew?'<span class="tag new">本週新增</span>':''}<span class="tag">${it.district}</span>
-<h3>${it.title}</h3><p>${it.desc}</p><p class="meta">時間：${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・更新 ${UPDATED.replaceAll('-','/')}</p>
+<h3>${it.title}</h3><p>${it.desc}</p><p class="meta">${it.cat==='重大建設'?'預計完成：':'時間：'}${it.time}<br>地點：${it.place}<br>來源：<a href="${it.url}" target="_blank" rel="noopener">${it.source}</a>・更新 ${UPDATED.replaceAll('-','/')}</p>
 <button onclick="window.open('${it.url}','_blank')">看詳細資訊</button> <button onclick="navigator.share?navigator.share({title:'${it.title}',url:location.href}):alert('複製網址分享：'+location.href)">分享</button></article>`}
 function list(items){return items.length?items.map(card).join(''):'<div class="card">目前沒有符合的資料。</div>'}
 function counts(){const c={};DIST.forEach(d=>c[d]=0);DATA.filter(alive).forEach(it=>{if(c[it.district]!==undefined)c[it.district]++});return c}
@@ -80,8 +80,8 @@ function status(it){const st=new Date(it.start),en=new Date(it.end);return st>to
 function overlaps(it,a,b){return new Date(it.start)<=b&&new Date(it.end)>=a}
 function render(){
  const items=DATA.filter(alive),c=counts();
- document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・整合桃園市 13 個行政區的活動、政策與事件（含建設、交通與敬老退休政策），每日更新，可依行政區地圖與日期月曆查詢。目前收錄 ${DATA.length} 則（近期列表顯示 ${items.length} 則），每則附來源連結與更新日期。`;
- const tabs=[["home","最新資訊"],["dist","查行政區"],["today","今天的活動"],["cal","活動月曆"],["stats","行政區統計"],["recent","近期大小事"]];
+ document.getElementById('srcinfo').innerHTML=`資料更新：<b>${UPDATED.replaceAll('-','/')}</b>・整合桃園市 13 個行政區的活動、政策與事件，並劃分「重大建設追蹤」專區長期追蹤捷運、鐵路、公園與公共建設進度，每日更新，可依行政區地圖與日期月曆查詢。目前收錄 ${DATA.length} 則（近期列表顯示 ${items.length} 則），每則附來源連結與更新日期。`;
+ const tabs=[["home","最新資訊"],["build","重大建設追蹤"],["dist","查行政區"],["today","今天的活動"],["cal","活動月曆"],["stats","行政區統計"],["recent","近期大小事"]];
  document.getElementById('tabs').innerHTML=tabs.map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${v}</button>`).join('');
  let h='';
  if(tab==='home'){
@@ -92,6 +92,12 @@ function render(){
    let f=items.filter(i=>i.cat===_sub&&inDist(i));
    if(_sub==='活動')f=f.filter(i=>new Date(i.start)<=today&&new Date(i.end)>=today);
    h+=f.length?f.map(it=>`<div class="card row"><div class="datebox">${it.start.slice(5).replace('-','/')}<br>～${it.end.slice(5).replace('-','/')}</div><div><b>${it.title}</b><div class="meta">${it.district}・${status(it)}<br><a href="${it.url}" target="_blank">來源：${it.source}</a></div></div></div>`).join(''):'<div class="card">今天沒有進行中的活動，看看近期大小事。</div>';
+ }
+ if(tab==='build'){
+   const b=items.filter(i=>i.cat==='重大建設'&&inDist(i));
+   const groups=[...new Set(b.map(i=>i.sub||'其他'))];
+   h=`<h2>重大建設追蹤</h2><p class="meta">捷運、鐵路、公園、醫院社宅與機場等重大建設，長期追蹤不下架；每則寫目前進度與預計完成時間，有新里程碑（動土、招標、通車、完工）每日更新。共 ${b.length} 項${selDist?'・目前只看'+selDist:''}。</p>`+
+   groups.map(g=>`<h3 style="border-top:3px solid var(--line);padding-top:14px;margin-top:28px">${g}</h3>`+list(b.filter(i=>(i.sub||'其他')===g))).join('');
  }
  if(tab==='dist'){
    h=`<h2>查活動：點行政區看在地大小事</h2><p class="meta">點選任一行政區，下方內容即時篩選；再點一次取消。數字＝收錄則數（0＝目前無收錄）。跨全市條目不計入單一行政區。</p>
@@ -126,7 +132,7 @@ function render(){
    if(when==='本週')f=f.filter(i=>{const s=new Date(i.start);return s<=new Date(today.getTime()+7*864e5)&&new Date(i.end)>=today});
    if(when==='本月')f=f.filter(i=>new Date(i.end)>=today&&new Date(i.start)<=new Date(today.getFullYear(),today.getMonth()+1,0));
    h=`<h2>近期大小事</h2><p class="meta">用分類、日期或行政區篩選。</p>
-   <label>分類 <select onchange="cat=this.value;render()">${["全部","活動","政策","事件"].map(x=>`<option ${cat===x?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label>分類 <select onchange="cat=this.value;render()">${["全部","活動","政策","事件","重大建設"].map(x=>`<option ${cat===x?'selected':''}>${x}</option>`).join('')}</select></label>
    <label>日期 <select onchange="when=this.value;render()">${["全部時間","本週","本月"].map(x=>`<option ${when===x?'selected':''}>${x}</option>`).join('')}</select></label>
    <p class="meta">共 ${f.length} 則${selDist?'・目前只看'+selDist:''}</p>`+list(f);
  }
