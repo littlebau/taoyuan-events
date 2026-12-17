@@ -205,9 +205,10 @@
    "time": "2027/1/1起實施",
    "title": "準公共托育收費上限明年增1000元，市府全額補貼",
    "url": "https://money.udn.com/money/story/12622/9914896?from=edn_search_result",
-   "theme": "policy",
+   "theme": "welfare",
    "area": "全市",
-   "longTerm": true
+   "longTerm": true,
+   "sub": "托育"
   },
   {
    "cat": "政策",
@@ -222,9 +223,10 @@
    "time": "2027年起",
    "title": "敬老愛心卡116年擴大5項服務，免換卡",
    "url": "https://www.cna.com.tw/news/aloc/202612070139.aspx",
-   "theme": "retire",
+   "theme": "welfare",
    "longTerm": true,
-   "area": "全市"
+   "area": "全市",
+   "sub": "敬老"
   },
   {
    "cat": "政策",
@@ -239,9 +241,10 @@
    "time": "預算通過後2027年1月實施",
    "title": "環保志工觀摩經費與膳食補助明年調高",
    "url": "https://udn.com/news/story/7324/9933183?list_ch2_index",
-   "theme": "policy",
+   "theme": "welfare",
    "area": "全市",
-   "longTerm": true
+   "longTerm": true,
+   "sub": "志工"
   },
   {
    "cat": "事件",
@@ -293,8 +296,8 @@
   },
   {
    "id": "c3",
-   "cat": "政策",
-   "sub": "建設",
+   "cat": "重大建設",
+   "sub": "道路",
    "district": "龍潭區",
    "start": "2026-12-12",
    "end": "2027-12-31",
@@ -305,14 +308,14 @@
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/Taoyuan/breakingnews/5670613",
    "isNew": true,
-   "theme": "policy",
+   "theme": "build",
    "area": "平鎮",
    "longTerm": true
   },
   {
    "id": "c4",
-   "cat": "政策",
-   "sub": "建設",
+   "cat": "重大建設",
+   "sub": "道路",
    "district": "平鎮區",
    "start": "2026-12-05",
    "end": "2027-12-31",
@@ -323,14 +326,14 @@
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/Taoyuan/breakingnews/5664017",
    "isNew": true,
-   "theme": "policy",
+   "theme": "build",
    "area": "平鎮",
    "longTerm": true
   },
   {
    "id": "c5",
-   "cat": "政策",
-   "sub": "建設",
+   "cat": "重大建設",
+   "sub": "住宅",
    "district": "全市",
    "start": "2026-12-02",
    "end": "2027-12-31",
@@ -341,7 +344,7 @@
    "source": "中央社",
    "url": "https://www.cna.com.tw/news/aloc/202612020197.aspx",
    "isNew": true,
-   "theme": "policy",
+   "theme": "build",
    "area": "全市",
    "longTerm": true
   },
@@ -412,7 +415,7 @@
    "source": "風傳媒整理",
    "url": "https://www.storm.mg/article/11188355",
    "isNew": false,
-   "theme": "retire",
+   "theme": "welfare",
    "longTerm": true,
    "area": "全市"
   },
@@ -430,7 +433,7 @@
    "source": "風傳媒整理",
    "url": "https://www.storm.mg/article/11188355",
    "isNew": false,
-   "theme": "retire",
+   "theme": "welfare",
    "longTerm": true,
    "area": "全市"
   },
@@ -448,7 +451,7 @@
    "source": "風傳媒整理",
    "url": "https://www.storm.mg/article/11188355",
    "isNew": false,
-   "theme": "retire",
+   "theme": "welfare",
    "longTerm": true,
    "area": "全市"
   },
@@ -466,7 +469,7 @@
    "source": "桃園電子報／桃園市社會局",
    "url": "https://www.mnews.tw/external/tyenews_1439334",
    "isNew": true,
-   "theme": "retire",
+   "theme": "welfare",
    "longTerm": true,
    "area": "全市"
   },
@@ -484,7 +487,7 @@
    "source": "桃園市政府",
    "url": "https://sdgs.tycg.gov.tw/News_Content.aspx?n=17891&s=1261484",
    "isNew": false,
-   "theme": "retire",
+   "theme": "welfare",
    "longTerm": true,
    "area": "全市"
   },
