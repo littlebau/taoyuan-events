@@ -14,9 +14,7 @@
    "title": "2026 桃園仙草嘉年華－佩佩的紫花園探險",
    "url": "https://ezgo.ardswc.gov.tw/zh-tw/event/5573/",
    "theme": "activity",
-   "area": "楊梅",
-   "watch": true,
-   "watchReason": "楊梅花海、親子適合，12/20結束"
+   "area": "楊梅"
   },
   {
    "cat": "活動",
@@ -32,9 +30,7 @@
    "title": "2026 桃園富岡鐵道藝術生活節",
    "url": "https://travel.tycg.gov.tw/zh-tw/event/calendardetail/7134",
    "theme": "activity",
-   "area": "楊梅",
-   "watch": true,
-   "watchReason": "楊梅富岡、週末市集與馬戲，12/20結束"
+   "area": "楊梅"
   },
   {
    "cat": "活動",
@@ -50,9 +46,7 @@
    "title": "桃園市客家文化館開館「聚星唱客」音樂會",
    "url": "https://www.linego.me/news/6793",
    "theme": "activity",
-   "area": "其他地區重點",
-   "watch": true,
-   "watchReason": "重新開館大型音樂會，適合全家出遊"
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -86,9 +80,7 @@
    "title": "TPBL 台啤永豐雲豹主場賽",
    "url": "https://www.linego.me/news/6793",
    "theme": "activity",
-   "area": "其他地區重點",
-   "watch": true,
-   "watchReason": "桃園巨蛋主場賽事"
+   "area": "其他地區重點"
   },
   {
    "cat": "活動",
@@ -266,22 +258,6 @@
   },
   {
    "cat": "事件",
-   "desc": "配合重大民生污水工程與消防栓遷移停水，請提前儲水、關閉抽水機電源，客服1910。",
-   "district": "平鎮區",
-   "end": "2026-12-17",
-   "id": "i1",
-   "isNew": true,
-   "place": "平鎮區北興街、德育路等；龜山區文化一路、文樂路",
-   "source": "桃園電子報／台水二區處",
-   "start": "2026-12-17",
-   "time": "12/17 09:00–16:00（龜山10:00–17:00）",
-   "title": "平鎮、龜山部分地區12/17停水7小時",
-   "url": "https://tyenews.com/2026/12/1441519/",
-   "theme": "event",
-   "area": "平鎮"
-  },
-  {
-   "cat": "事件",
    "desc": "道路施工交通管制，請提早改道行駛另一車道，注意資訊可變看板。",
    "district": "觀音區",
    "end": "2026-12-20",
@@ -398,7 +374,7 @@
    "desc": "配合捷運綠線潛盾工程移設圍籬，永和市場站暫停停靠，151、152、221、GR改到民族路254號對面永安路口站候車。",
    "source": "蕃新聞／桃園市捷運工程局",
    "url": "https://n.yam.com/Article/20261214512142",
-   "isNew": true,
+   "isNew": false,
    "theme": "traffic",
    "area": "其他地區重點"
   },
@@ -932,9 +908,7 @@
    "source": "自由時報",
    "url": "https://news.ltn.com.tw/news/life/breakingnews/5675314",
    "isNew": true,
-   "updated": "2026-12-18",
-   "watch": true,
-   "watchReason": "大型聖誕市集、免費，12/20結束"
+   "updated": "2026-12-18"
   },
   {
    "id": "w-mental-zhongli-longgang",
@@ -1061,9 +1035,7 @@
    "source": "蛙媽趴趴走整理",
    "url": "https://vocus.cc/article/6b20b51afd89780001473c46",
    "isNew": true,
-   "updated": "2026-12-19",
-   "watch": true,
-   "watchReason": "中壢封街聖誕市集，12/20結束"
+   "updated": "2026-12-19"
   },
   {
    "id": "e-gloria-gloriday",
@@ -1245,7 +1217,118 @@
    "url": "http://www.tycg.gov.tw/ActiveMonthList.aspx?n=8&sms=7883",
    "isNew": true,
    "updated": "2026-12-20"
+  },
+  {
+   "id": "i-pingzhen-water-1221",
+   "cat": "事件",
+   "theme": "event",
+   "area": "平鎮",
+   "district": "平鎮區",
+   "title": "平鎮新安、東勢里12/21停水6小時",
+   "desc": "辦理東勢里快速路一段77巷停水施工改接作業，提高自來水普及率；同日龜山壽山路停水7小時、蘆竹南竹路四段一帶停水6小時。請提前儲水、關閉抽水機電源，客服1910。",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "time": "12/21 10:00–16:00",
+   "place": "平鎮區新安里、東勢里（太平東路、快速路、快速路一段、東龍街一帶）",
+   "source": "桃園電子報／台水二區處",
+   "url": "https://tyenews.com/2026/12/1442979/",
+   "isNew": true,
+   "updated": "2026-12-21"
+  },
+  {
+   "id": "e-longtan-phil-1221",
+   "cat": "活動",
+   "theme": "activity",
+   "area": "其他地區重點",
+   "district": "龍潭區",
+   "title": "龍潭愛樂歲末三場音樂會，客家文化館登場",
+   "desc": "12/21晚間脫口秀音樂會、12/25下午聖誕音樂會、12/28晚間弦樂室內樂，三場均索票入場，12/28場限7歲以上。",
+   "start": "2026-12-21",
+   "end": "2026-12-28",
+   "time": "12/21 19:30、12/25 15:00、12/28 19:30",
+   "place": "桃園市客家文化館演藝廳（龍潭區）",
+   "source": "蕃新聞",
+   "url": "https://n.yam.com/Article/20261215493409",
+   "isNew": true,
+   "updated": "2026-12-21",
+   "watch": true,
+   "watchReason": "聖誕場適合全家、索票入場"
+  },
+  {
+   "id": "build-4tong8da",
+   "cat": "重大建設",
+   "sub": "道路",
+   "theme": "build",
+   "area": "全市",
+   "district": "全市",
+   "title": "「4通8達」路網：8字型雙環快速道路規劃",
+   "desc": "進度：交通局12/16市政會議報告，既有5縱5橫升級為8字型雙環，串聯桃園、中壢、航空城與國道1、2號及台1、台31線；大漢溪兩岸、新梅龍、環城西3條快速道路預計2027年陸續完成可行性評估，8字雙環預計2028年第2季完成可行性評估。台66平交路口高架化東段預計2027年3月、西段2029年10月完工。",
+   "start": "2026-12-16",
+   "end": "2028-06-30",
+   "time": "可行性評估中，8字雙環預計2028年第2季完成評估",
+   "place": "桃園市全市（桃園、中壢、航空城三大核心）",
+   "source": "自由時報",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/5674921",
+   "isNew": true,
+   "updated": "2026-12-21",
+   "longTerm": true
+  },
+  {
+   "id": "w-2027-school-milk-books",
+   "cat": "政策",
+   "sub": "教育福利",
+   "theme": "welfare",
+   "area": "全市",
+   "district": "全市",
+   "title": "116年預算三讀：生生喝鮮乳擴大國中、教科書費補助",
+   "desc": "116年度總預算12/17三讀通過，歲出1872億4700萬元。國中小免費營養午餐升級、「生生喝鮮乳」擴大至國中，並補助公私立國中小教科書費；準公共及公設民營托嬰家長自付差額縮減至每月1500元。",
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "time": "116年（2027年）實施",
+   "place": "桃園市全市國中小",
+   "source": "鏡新聞／桃園電子報",
+   "url": "https://v3.mnews.tw/external/tyenews_1442111",
+   "isNew": true,
+   "updated": "2026-12-21",
+   "longTerm": true,
+   "apply": "2027年起依學校與市府公告辦理，家長原則上免另行申請"
+  },
+  {
+   "id": "e-qingpu-alien-market-1225",
+   "cat": "活動",
+   "theme": "activity",
+   "area": "青埔",
+   "district": "中壢區",
+   "title": "青埔聖誕不斷電外星人市集，聖誕連假場",
+   "desc": "桃園置地廣場2F天橋市集，連通華泰名品城二期，聖誕連假三天登場。",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "time": "12/25–12/27 12:00–20:00",
+   "place": "桃園置地廣場2F天橋（青埔，連通華泰名品城二期）",
+   "source": "集時通整理",
+   "url": "https://jstmarket.tw/news/monthly-markets-202612",
+   "isNew": true,
+   "updated": "2026-12-21",
+   "watch": true,
+   "watchReason": "青埔近、聖誕連假可順逛華泰"
+  },
+  {
+   "id": "e-a19-christmas-market-1224",
+   "cat": "活動",
+   "theme": "activity",
+   "area": "青埔",
+   "district": "中壢區",
+   "title": "環球購物中心桃園A19聖誕交換所市集",
+   "desc": "聖誕連假期間於Global Mall環球購物中心桃園A19舉辦，時段依主辦公告。",
+   "start": "2026-12-24",
+   "end": "2026-12-27",
+   "time": "12/24–12/27（時段依主辦公告）",
+   "place": "Global Mall 環球購物中心 桃園A19（青埔）",
+   "source": "集時通整理",
+   "url": "https://jstmarket.tw/news/monthly-markets-202612",
+   "isNew": true,
+   "updated": "2026-12-21"
   }
  ],
- "updated": "2026-12-20"
+ "updated": "2026-12-21"
 }
